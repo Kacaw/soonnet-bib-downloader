@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soonnet 號碼布原圖下載</title>
+  <style>
+    :root {
+      --bg: #f4f7f8;
+      --panel: #ffffff;
+      --ink: #17242b;
+      --muted: #64747c;
+      --line: #dbe4e8;
+      --primary: #16a765;
+      --primary-strong: #0d7f4c;
+      --danger: #b42318;
+      --shadow: 0 18px 50px rgba(31, 54, 67, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      line-height: 1.5;
+    }
+
+    main {
+      width: min(960px, calc(100% - 32px));
+      margin: 48px auto;
+    }
+
+    .shell {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .header {
+      padding: 28px 32px 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 4vw, 36px);
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    .header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    form {
+      padding: 28px 32px 24px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    label {
+      font-weight: 650;
+      font-size: 15px;
+    }
+
+    input {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid #cbd8de;
+      border-radius: 6px;
+      padding: 12px 14px;
+      color: var(--ink);
+      background: #fff;
+      font-size: 16px;
+    }
+
+    input:focus {
+      outline: 3px solid rgba(22, 167, 101, 0.22);
+      border-color: var(--primary);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      padding-top: 4px;
+    }
+
+    button {
+      min-height: 46px;
+      border: 0;
+      border-radius: 6px;
+      padding: 0 18px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    button:focus {
+      outline: 3px solid rgba(22, 167, 101, 0.28);
+      outline-offset: 2px;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.48;
+    }
+
+    .primary {
+      color: #fff;
+      background: var(--primary);
+    }
+
+    .primary:hover:not(:disabled) {
+      background: var(--primary-strong);
+    }
+
+    .secondary {
+      color: var(--ink);
+      background: #e8eef1;
+    }
+
+    .secondary:hover:not(:disabled) {
+      background: #d9e3e8;
+    }
+
+    .status {
+      padding: 22px 32px 28px;
+      border-top: 1px solid var(--line);
+      background: #fbfcfd;
+      display: grid;
+      gap: 16px;
+    }
+
+    .metric {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .metric div {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      background: #fff;
+    }
+
+    .metric span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .metric strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 24px;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .message {
+      min-height: 24px;
+      color: var(--muted);
+    }
+
+    .message.error {
+      color: var(--danger);
+      font-weight: 650;
+    }
+
+    progress {
+      width: 100%;
+      height: 12px;
+      accent-color: var(--primary);
+    }
+
+    .list {
+      max-height: 220px;
+      overflow: auto;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .list li {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .list li:last-child {
+      border-bottom: 0;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 720px) {
+      main {
+        width: min(100% - 20px, 960px);
+        margin: 18px auto;
+      }
+
+      .header,
+      form,
+      .status {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .metric {
+        grid-template-columns: 1fr;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="shell" aria-labelledby="page-title">
+      <div class="header">
+        <h1 id="page-title">Soonnet 號碼布原圖下載</h1>
+        <p>輸入相簿網址與號碼布，搜尋後確認張數，再下載原始無損照片。</p>
+      </div>
+
+      <form id="search-form">
+        <div class="field">
+          <label for="album-url">相簿網址</label>
+          <input
+            id="album-url"
+            name="album-url"
+            type="url"
+            inputmode="url"
+            autocomplete="url"
+            required
+            value="https://www.soonnet.org/albumviewPhotostream?id=191528"
+          >
+        </div>
+
+        <div class="field">
+          <label for="bib-number">號碼布</label>
+          <input
+            id="bib-number"
+            name="bib-number"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            required
+            placeholder="例如 601"
+          >
+        </div>
+
+        <div class="actions">
+          <button class="primary" id="search-button" type="submit">搜尋</button>
+          <button class="secondary" id="download-button" type="button" disabled>下載 ZIP</button>
+        </div>
+      </form>
+
+      <div class="status" aria-live="polite">
+        <div class="metric">
+          <div>
+            <span>搜尋結果</span>
+            <strong id="total-count">0</strong>
+          </div>
+          <div>
+            <span>已載入連結</span>
+            <strong id="loaded-count">0</strong>
+          </div>
+          <div>
+            <span>已打包照片</span>
+            <strong id="downloaded-count">0</strong>
+          </div>
+        </div>
+
+        <div id="message" class="message">尚未搜尋。</div>
+        <progress id="progress" class="hidden" max="1" value="0"></progress>
+        <ul id="result-list" class="list hidden"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script>
+    const API_URL = "https://api.soonnet.org/api/services/app/PhotoGalleryConfigAppSerivce/GetPhotoGalleryList";
+    const PAGE_SIZE = 72;
+
+    const form = document.querySelector("#search-form");
+    const albumUrlInput = document.querySelector("#album-url");
+    const bibNumberInput = document.querySelector("#bib-number");
+    const searchButton = document.querySelector("#search-button");
+    const downloadButton = document.querySelector("#download-button");
+    const totalCount = document.querySelector("#total-count");
+    const loadedCount = document.querySelector("#loaded-count");
+    const downloadedCount = document.querySelector("#downloaded-count");
+    const message = document.querySelector("#message");
+    const progress = document.querySelector("#progress");
+    const resultList = document.querySelector("#result-list");
+
+    let downloads = [];
+    let currentAlbumId = "";
+    let currentBibNumber = "";
+
+    function setBusy(isBusy) {
+      searchButton.disabled = isBusy;
+      downloadButton.disabled = isBusy || downloads.length === 0;
+    }
+
+    function setMessage(text, isError = false) {
+      message.textContent = text;
+      message.classList.toggle("error", isError);
+    }
+
+    function parseAlbumId(rawUrl) {
+      const parsed = new URL(rawUrl);
+      const id = parsed.searchParams.get("id");
+      if (!id || !/^\d+$/.test(id)) {
+        throw new Error("相簿網址需要包含數字 id。");
+      }
+      return Number(id);
+    }
+
+    function payload(albumId, number, page) {
+      return {
+        Id: albumId,
+        SkipCount: (page - 1) * PAGE_SIZE,
+        MaxResultCount: PAGE_SIZE,
+        SGL_PG_CPublicshare: true,
+        Sorting: "",
+        sortASC: "ascending",
+        SGL_AddTimerDate: "",
+        SGL_PG_LPhotoKey: number
+      };
+    }
+
+    async function fetchPage(albumId, number, page) {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json;charset=UTF-8"
+        },
+        body: JSON.stringify(payload(albumId, number, page))
+      });
+
+      if (!response.ok) {
+        throw new Error(`Soonnet API 回應失敗：HTTP ${response.status}`);
+      }
+
+      const data = await response.json();
+      if (!data.success) {
+        throw new Error(data.error?.message || "Soonnet API 回應失敗。");
+      }
+
+      const detail = data.result?.photoGalleryListDtl;
+      if (!detail || !Array.isArray(detail.items)) {
+        throw new Error("Soonnet API 回傳格式不符合預期。");
+      }
+
+      return {
+        total: Number(detail.totalCount || 0),
+        items: detail.items
+      };
+    }
+
+    function originalUrl(item) {
+      const urls = Array.isArray(item.downUrl) ? item.downUrl : [];
+      return urls.find((url) => {
+        try {
+          return new URL(url).searchParams.get("LokDLT") === "l";
+        } catch {
+          return false;
+        }
+      });
+    }
+
+    function buildDownloads(items) {
+      return items
+        .map((item, index) => ({
+          index: index + 1,
+          id: item.id,
+          filename: `${String(index + 1).padStart(3, "0")}_${item.id}_${sanitizeFilename(item.sgL_PG_LPhotoName || item.id)}${extensionName(item.sgL_PG_LPhotoOldExtensionName)}`,
+          thumb: item.imageUrl_S || item.imageUrl_P || item.imageUrl_PB,
+          url: originalUrl(item)
+        }))
+        .filter((item) => item.id && item.url);
+    }
+
+    function sanitizeFilename(value) {
+      return String(value || "photo")
+        .trim()
+        .replace(/[^A-Za-z0-9._-]+/g, "_")
+        .replace(/^[._]+|[._]+$/g, "") || "photo";
+    }
+
+    function extensionName(value) {
+      const cleaned = String(value || ".jpg").trim().replace(/[^A-Za-z0-9.]+/g, "");
+      if (!cleaned) {
+        return ".jpg";
+      }
+      return cleaned.startsWith(".") ? cleaned : `.${cleaned}`;
+    }
+
+    function zipFilename() {
+      const albumPart = sanitizeFilename(currentAlbumId || "album");
+      const numberPart = sanitizeFilename(currentBibNumber || "number");
+      return `soonnet_${albumPart}_${numberPart}_originals.zip`;
+    }
+
+    function renderResults() {
+      resultList.textContent = "";
+      downloads.slice(0, 12).forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = `${String(item.index).padStart(3, "0")} - ${item.id}`;
+        resultList.appendChild(li);
+      });
+
+      if (downloads.length > 12) {
+        const li = document.createElement("li");
+        li.textContent = `... 還有 ${downloads.length - 12} 張`;
+        resultList.appendChild(li);
+      }
+
+      resultList.classList.toggle("hidden", downloads.length === 0);
+    }
+
+    async function searchPhotos(event) {
+      event.preventDefault();
+
+      downloads = [];
+      totalCount.textContent = "0";
+      loadedCount.textContent = "0";
+      downloadedCount.textContent = "0";
+      renderResults();
+      setBusy(true);
+      progress.classList.remove("hidden");
+      progress.value = 0;
+      progress.max = 1;
+
+      try {
+        const albumId = parseAlbumId(albumUrlInput.value.trim());
+        const number = bibNumberInput.value.trim();
+        if (!number) {
+          throw new Error("請輸入號碼布。");
+        }
+        currentAlbumId = String(albumId);
+        currentBibNumber = number;
+
+        setMessage("搜尋中...");
+        let page = 1;
+        let total = 0;
+        const items = [];
+        const seen = new Set();
+
+        while (page === 1 || items.length < total) {
+          const result = await fetchPage(albumId, number, page);
+          total = result.total;
+          totalCount.textContent = String(total);
+          progress.max = Math.max(total, 1);
+
+          for (const item of result.items) {
+            if (!seen.has(item.id)) {
+              seen.add(item.id);
+              items.push(item);
+            }
+          }
+
+          loadedCount.textContent = String(items.length);
+          progress.value = Math.min(items.length, total || items.length);
+
+          if (result.items.length === 0 || items.length >= total) {
+            break;
+          }
+
+          page += 1;
+        }
+
+        downloads = buildDownloads(items);
+        loadedCount.textContent = String(downloads.length);
+        renderResults();
+
+        if (downloads.length === 0) {
+          setMessage("沒有找到可下載的原始照片。");
+        } else {
+          setMessage(`找到 ${total} 張，已準備 ${downloads.length} 個原始檔下載連結。`);
+        }
+      } catch (error) {
+        setMessage(error.message || "搜尋失敗。", true);
+      } finally {
+        progress.classList.add("hidden");
+        setBusy(false);
+      }
+    }
+
+    function triggerBlobDownload(blob, filename) {
+      const a = document.createElement("a");
+      const objectUrl = URL.createObjectURL(blob);
+      a.href = objectUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
+    }
+
+    async function downloadAll() {
+      if (downloads.length === 0) {
+        return;
+      }
+      if (!window.JSZip) {
+        setMessage("ZIP 套件載入失敗，請重新整理頁面後再試。", true);
+        return;
+      }
+
+      setBusy(true);
+      downloadedCount.textContent = "0";
+      progress.classList.remove("hidden");
+      progress.max = downloads.length;
+      progress.value = 0;
+      setMessage("正在下載原始檔並打包 ZIP，請不要關閉此頁。");
+
+      try {
+        const zip = new JSZip();
+
+        for (let index = 0; index < downloads.length; index += 1) {
+          const item = downloads[index];
+          setMessage(`正在下載第 ${index + 1} / ${downloads.length} 張原始檔...`);
+          const response = await fetch(item.url);
+          if (!response.ok) {
+            throw new Error(`第 ${index + 1} 張下載失敗：HTTP ${response.status}`);
+          }
+          const blob = await response.blob();
+          zip.file(item.filename, blob, { binary: true, compression: "STORE" });
+          downloadedCount.textContent = String(index + 1);
+          progress.value = index + 1;
+        }
+
+        setMessage("正在產生 ZIP 檔...");
+        progress.value = downloads.length;
+        const zipBlob = await zip.generateAsync(
+          { type: "blob", compression: "STORE" },
+          (metadata) => {
+            progress.value = Math.round((metadata.percent / 100) * downloads.length);
+          }
+        );
+        triggerBlobDownload(zipBlob, zipFilename());
+        setMessage(`已完成 ZIP：${downloads.length} 張原始檔。`);
+      } catch (error) {
+        setMessage(error.message || "下載 ZIP 失敗。", true);
+      } finally {
+        progress.classList.add("hidden");
+        setBusy(false);
+      }
+    }
+
+    form.addEventListener("submit", searchPhotos);
+    downloadButton.addEventListener("click", downloadAll);
+  </script>
+</body>
+</html>
